@@ -1,0 +1,361 @@
+/* Compare Slider Container */
+.compare-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 25px 80px rgba(0, 0, 0, 0.25);
+  cursor: col-resize;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Map Containers */
+.map-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.left-map {
+  z-index: 1;
+}
+
+.right-map {
+  z-index: 0;
+}
+
+/* Year Labels */
+.year-label {
+  position: absolute;
+  top: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.year-label.left {
+  left: 20px;
+}
+
+.year-label.right {
+  right: 20px;
+  text-align: right;
+}
+
+.year-text {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  letter-spacing: -1.5px;
+  text-shadow: 
+    0 2px 10px rgba(255, 255, 255, 0.9),
+    0 0 30px rgba(255, 255, 255, 0.5);
+  line-height: 1;
+}
+
+.year-subtitle {
+  font-size: 11px;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* Slider Handle */
+.slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.slider-line {
+  width: 3px;
+  flex: 1;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(26, 26, 46, 0.9) 8%, 
+    rgba(26, 26, 46, 0.9) 92%, 
+    transparent 100%);
+}
+
+.slider-button {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(145deg, #1e1e32 0%, #2d3748 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.slider-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.slider-handle:hover .slider-button,
+.slider-handle.dragging .slider-button {
+  transform: scale(1.12);
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 5px rgba(255, 255, 255, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.slider-handle.dragging .slider-line {
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    #3b82f6 8%, 
+    #3b82f6 92%, 
+    transparent 100%);
+  width: 4px;
+}
+
+.slider-handle.dragging .slider-button {
+  background: linear-gradient(145deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 
+    0 8px 30px rgba(59, 130, 246, 0.5),
+    0 0 0 5px rgba(255, 255, 255, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Instruction Tooltip */
+.slider-instruction {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26, 26, 46, 0.92);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 10;
+  pointer-events: none;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(0.98);
+  }
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Tablet landscape */
+@media (max-width: 1100px) {
+  .compare-slider {
+    border-radius: 18px;
+  }
+  
+  .year-text {
+    font-size: 32px;
+  }
+  
+  .slider-button {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .slider-button svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Tablet portrait */
+@media (max-width: 768px) {
+  .compare-slider {
+    border-radius: 16px;
+  }
+  
+  .year-label {
+    top: 16px;
+  }
+  
+  .year-label.left {
+    left: 16px;
+  }
+  
+  .year-label.right {
+    right: 16px;
+  }
+  
+  .year-text {
+    font-size: 26px;
+    letter-spacing: -1px;
+  }
+  
+  .year-subtitle {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  
+  .slider-button {
+    width: 44px;
+    height: 44px;
+    box-shadow: 
+      0 4px 16px rgba(0, 0, 0, 0.3),
+      0 0 0 3px rgba(255, 255, 255, 0.95);
+  }
+  
+  .slider-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .slider-line {
+    width: 2px;
+  }
+  
+  .slider-instruction {
+    bottom: 12px;
+    padding: 8px 16px;
+    font-size: 11px;
+    border-radius: 20px;
+  }
+}
+
+/* Phone landscape */
+@media (max-width: 640px) {
+  .compare-slider {
+    border-radius: 14px;
+  }
+  
+  .year-label {
+    top: 12px;
+  }
+  
+  .year-label.left {
+    left: 12px;
+  }
+  
+  .year-label.right {
+    right: 12px;
+  }
+  
+  .year-text {
+    font-size: 22px;
+  }
+  
+  .year-subtitle {
+    font-size: 8px;
+  }
+  
+  .slider-button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .slider-button svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .slider-instruction {
+    padding: 6px 14px;
+    font-size: 10px;
+  }
+}
+
+/* Phone portrait */
+@media (max-width: 480px) {
+  .compare-slider {
+    border-radius: 12px;
+  }
+  
+  .year-label {
+    top: 10px;
+    gap: 2px;
+  }
+  
+  .year-label.left {
+    left: 10px;
+  }
+  
+  .year-label.right {
+    right: 10px;
+  }
+  
+  .year-text {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+  }
+  
+  .year-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+  
+  .slider-button {
+    width: 36px;
+    height: 36px;
+    box-shadow: 
+      0 3px 12px rgba(0, 0, 0, 0.3),
+      0 0 0 2px rgba(255, 255, 255, 0.95);
+  }
+  
+  .slider-button svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .slider-instruction {
+    bottom: 10px;
+    padding: 5px 12px;
+    font-size: 9px;
+  }
+}
+
+/* Small phone */
+@media (max-width: 360px) {
+  .year-text {
+    font-size: 18px;
+  }
+  
+  .year-subtitle {
+    display: none;
+  }
+  
+  .slider-button {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .slider-button svg {
+    width: 12px;
+    height: 12px;
+  }
+}

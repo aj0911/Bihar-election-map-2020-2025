@@ -1,0 +1,282 @@
+/* Legend Container */
+.legend {
+  background: linear-gradient(145deg, #1e1e32 0%, #151525 100%);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 10px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 200px;
+}
+
+/* Legend Header */
+.legend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.legend-title {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.legend-year {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+/* Legend Items */
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.legend-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateX(2px);
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.legend-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.legend-party {
+  color: #d1d5db;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-seats {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 10px;
+  border-radius: 6px;
+  min-width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Alliance Section */
+.legend-alliances {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.alliance-header {
+  color: #6b7280;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.alliance-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alliance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.alliance-item:hover {
+  transform: scale(1.02);
+}
+
+.alliance-item.nda {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.15) 0%, rgba(255, 153, 51, 0.05) 100%);
+  border-left: 3px solid #FF9933;
+}
+
+.alliance-item.mgb {
+  background: linear-gradient(135deg, rgba(0, 170, 0, 0.15) 0%, rgba(0, 170, 0, 0.05) 100%);
+  border-left: 3px solid #00AA00;
+}
+
+.alliance-item.others {
+  background: linear-gradient(135deg, rgba(128, 128, 128, 0.15) 0%, rgba(128, 128, 128, 0.05) 100%);
+  border-left: 3px solid #808080;
+}
+
+.alliance-name {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.alliance-seats {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Responsive Styles */
+@media (max-width: 1100px) {
+  .legend {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .legend {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .legend-header {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+  
+  .legend-title {
+    font-size: 13px;
+  }
+  
+  .legend-items {
+    gap: 4px;
+  }
+  
+  .legend-item {
+    padding: 6px 8px;
+    gap: 10px;
+  }
+  
+  .legend-color {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .legend-party {
+    font-size: 12px;
+  }
+  
+  .legend-seats {
+    font-size: 12px;
+    padding: 2px 8px;
+    min-width: 28px;
+  }
+  
+  .alliance-item {
+    padding: 10px 12px;
+  }
+  
+  .alliance-name {
+    font-size: 12px;
+  }
+  
+  .alliance-seats {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .legend {
+    padding: 14px;
+    min-width: unset;
+  }
+  
+  .legend-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .legend-title {
+    font-size: 12px;
+  }
+  
+  .legend-year {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+  
+  .legend-item {
+    padding: 5px 6px;
+    gap: 8px;
+  }
+  
+  .legend-color {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .legend-party {
+    font-size: 11px;
+  }
+  
+  .legend-seats {
+    font-size: 11px;
+    padding: 2px 6px;
+    min-width: 24px;
+  }
+  
+  .alliance-header {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .alliance-items {
+    gap: 6px;
+  }
+  
+  .alliance-item {
+    padding: 8px 10px;
+  }
+  
+  .alliance-name {
+    font-size: 11px;
+  }
+  
+  .alliance-seats {
+    font-size: 16px;
+  }
+}

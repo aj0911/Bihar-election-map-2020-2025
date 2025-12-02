@@ -1,0 +1,565 @@
+/* Summary Container */
+.summary {
+  background: linear-gradient(145deg, #1e1e32 0%, #151525 100%);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 10px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Header */
+.summary-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.summary-header h3 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.3px;
+}
+
+.summary-subtitle {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Alliance Cards Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Alliance Card */
+.alliance-card {
+  padding: 16px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.alliance-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.alliance-card.nda {
+  background: linear-gradient(145deg, rgba(255, 153, 51, 0.12) 0%, rgba(255, 153, 51, 0.04) 100%);
+  border: 1px solid rgba(255, 153, 51, 0.25);
+}
+
+.alliance-card.nda::before {
+  background: linear-gradient(135deg, #FF9933 0%, transparent 60%);
+}
+
+.alliance-card.mgb {
+  background: linear-gradient(145deg, rgba(0, 170, 0, 0.12) 0%, rgba(0, 170, 0, 0.04) 100%);
+  border: 1px solid rgba(0, 170, 0, 0.25);
+}
+
+.alliance-card.mgb::before {
+  background: linear-gradient(135deg, #00AA00 0%, transparent 60%);
+}
+
+/* Alliance Card Header */
+.alliance-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.alliance-label {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.alliance-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.alliance-badge.up {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.alliance-badge.down {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Alliance Stats */
+.alliance-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.stat-year {
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  color: #e5e7eb;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat-item.highlight .stat-value {
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Arrow */
+.stat-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.stat-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.alliance-card.nda .stat-arrow {
+  color: #FF9933;
+}
+
+.alliance-card.mgb .stat-arrow {
+  color: #00AA00;
+}
+
+/* Distribution Section */
+.distribution-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.distribution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.majority-mark {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.distribution-bar {
+  position: relative;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+}
+
+.dist-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.6s ease-out;
+  position: relative;
+}
+
+.dist-fill.nda {
+  background: linear-gradient(90deg, #FF9933, #ffb366);
+}
+
+.dist-fill.mgb {
+  background: linear-gradient(90deg, #00AA00, #00cc00);
+}
+
+.dist-fill.others {
+  background: linear-gradient(90deg, #6b7280, #9ca3af);
+}
+
+.dist-label {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.majority-line {
+  position: absolute;
+  left: 50.2%;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  z-index: 10;
+}
+
+.majority-line::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.distribution-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.distribution-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-dot.nda {
+  background: #FF9933;
+}
+
+.legend-dot.mgb {
+  background: #00AA00;
+}
+
+.legend-dot.others {
+  background: #6b7280;
+}
+
+/* Swing Section */
+.swing-section {
+  margin-bottom: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.swing-section h4 {
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 14px 0;
+}
+
+.swing-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swing-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swing-party {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+}
+
+.party-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.swing-party span {
+  color: #d1d5db;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.swing-bar-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.swing-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.swing-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+}
+
+.swing-bar-fill.positive {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.swing-bar-fill.negative {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.swing-value {
+  min-width: 36px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.swing-value.positive {
+  color: #4ade80;
+}
+
+.swing-value.negative {
+  color: #f87171;
+}
+
+/* Turnout Section */
+.turnout-section {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.turnout-section h4 {
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 14px 0;
+}
+
+.turnout-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.turnout-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.turnout-year {
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 36px;
+}
+
+.turnout-bar-wrapper {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.turnout-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 4px;
+  transition: width 0.5s ease-out;
+}
+
+.turnout-bar.highlight {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.turnout-value {
+  color: #e5e7eb;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 48px;
+  text-align: right;
+}
+
+/* Responsive Styles */
+@media (max-width: 1100px) {
+  .summary {
+    padding: 20px;
+  }
+  
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .summary-header h3 {
+    font-size: 16px;
+  }
+  
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .alliance-card {
+    padding: 14px;
+  }
+  
+  .alliance-stats {
+    gap: 6px;
+  }
+  
+  .stat-value {
+    font-size: 22px;
+  }
+  
+  .stat-arrow {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .stat-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .distribution-bar {
+    height: 28px;
+  }
+  
+  .swing-party {
+    min-width: 70px;
+  }
+  
+  .swing-party span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary {
+    padding: 14px;
+  }
+  
+  .summary-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+  
+  .summary-header h3 {
+    font-size: 15px;
+  }
+  
+  .alliance-card {
+    padding: 12px;
+  }
+  
+  .alliance-label {
+    font-size: 13px;
+  }
+  
+  .alliance-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  
+  .stat-value {
+    font-size: 20px;
+  }
+  
+  .stat-year {
+    font-size: 9px;
+  }
+  
+  .distribution-section {
+    padding: 12px;
+  }
+  
+  .distribution-bar {
+    height: 24px;
+  }
+  
+  .dist-label {
+    font-size: 10px;
+  }
+  
+  .distribution-legend {
+    gap: 10px;
+  }
+  
+  .distribution-legend .legend-item {
+    font-size: 10px;
+  }
+  
+  .swing-party {
+    min-width: 60px;
+  }
+  
+  .swing-bar-track {
+    height: 5px;
+  }
+  
+  .swing-value {
+    min-width: 32px;
+    font-size: 11px;
+  }
+}

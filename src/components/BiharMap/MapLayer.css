@@ -1,0 +1,11 @@
+.constituency-path {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.constituency-path:hover {
+  stroke: #1a1a2e;
+  stroke-width: 2;
+  filter: brightness(1.1);
+  transform-origin: center;
+}
